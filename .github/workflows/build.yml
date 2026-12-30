@@ -1,0 +1,40 @@
+name: Build dotch1r firmware
+
+on:
+  push:
+    branches:
+      - main
+      - "foundation/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ESP32-S3 firmware
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:v5.3.2
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure target
+        shell: bash
+        run: idf.py set-target esp32s3
+
+      - name: Build firmware
+        shell: bash
+        run: idf.py build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dotch1r-esp32s3-build
+          path: |
+            build/*.bin
+            build/*.elf
+            build/bootloader/*.bin
+            build/partition_table/*.bin
+          if-no-files-found: error
