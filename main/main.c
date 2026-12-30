@@ -149,7 +149,7 @@ static esp_err_t display_init(void)
         .trans_queue_depth = 10,
         .on_color_trans_done = NULL,
         .user_ctx = NULL,
-        .flags = { .dc_as_cmd_phase = 0, .dc_low_on_data = 0, .octal_mode = 0, .quad_mode = 0 }
+        .flags = { .dc_low_on_data = 0, .octal_mode = 0, .quad_mode = 0 }
     };
     ESP_RETURN_ON_ERROR(esp_lcd_new_panel_io_spi((esp_lcd_spi_bus_handle_t)LCD_HOST, &io_cfg, &io), TAG, "LCD IO init failed");
 
